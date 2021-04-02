@@ -48,7 +48,7 @@ TODO
 为了使得社区用户可以快速地体验到 KubeSphere 最新的 feature 以及 bugfix，我们给出了 Nightly-build 版本。所谓 Nightly 版本，也就是每天晚上会构建出来一个以日期命名的版本。那么，怎么才能快速地体验 Nightly 版本呢？
 
 ## 安装
-我们可以通过 [kubekey](https://github.com/kubesphere/kubekey/) 快速地安装 Kubernetes 和 KubeSphere，命令如下：
+我们可以通过 [kubekey](https://github.com/kubesphere/kubekey/) 快速地安装 Kubernetes 和 KubeSphere，命令如下（社区官方发布频率不是很快，部分新功能需要自行构建，或者，也可以[从我个人账号下载](https://github.com/LinuxSuRen/kubekey/releases)）：
 
 `kk create cluster --with-kubesphere nightly-20210401`
 

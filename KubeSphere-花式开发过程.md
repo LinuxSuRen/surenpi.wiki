@@ -8,9 +8,30 @@ KubeSphere 是基于 Kubernetes 的规范标准来开发的，主要使用的语
 
 下面是自测步骤：
 
-* 构建 Docker 镜像：`make docker-build`
-* 
+* 构建，并推送 Docker 镜像：`make docker-build`
+* 更新你想要测试的组件的镜像
+  * 你可以通过 KubeSphere 的界面来更新
+  * 你也可以通过 kubectl 命令行来更新，大致的方法如：`kubect set image deploy ks-apiserver ks-apiserver=xxx/your-image-path`
 
 # 私有 registry
+很多情况下，我们从 [docker.hub](http://hub.docker.com/) 上推送、拉取镜像都会比较忙。更加重要的是，你每次更新镜像都需要推送到 docker.hub 上，服务器再从 docker.hub 上拉取镜像；也就是需要两次的镜像传输过程。
+
+但是，你完全可以在你的服务器上部署一个私有的 registry，这只需要一次传输。大致的步骤如下：
+
+* 部署私有 registry
+  * 大部分情况下，我们不太需要考虑存储的问题，执行命令：`ks registry` 可以快速地部署一个对外暴露端口 `32678` 的 registry
+* 配置 docker daemon 使得忽略私有地址的 HTTPS
+  * 编辑配置文件 `/etc/docker/daemon.json` 添加对应的条目
 
 # k3s
+TODO
+
+# Nightly
+为了使得社区用户可以快速地体验到 KubeSphere 最新的 feature 以及 bugfix，我们给出了 Nightly-build 版本。所谓 Nightly 版本，也就是每天晚上会构建出来一个以日期命名的版本。那么，怎么才能快速地体验 Nightly 版本呢？
+
+## 安装
+
+## 更新
+[一条命令](https://github.com/LinuxSuRen/ks)就可以快速地把你的环境更新到 Nightly 版本：`ks com reset -a --nightly latest`
+
+[ks](https://github.com/LinuxSuRen/ks) 可以做的事情，不止这些，欢迎👏自行探索、一起维护、改进！！！

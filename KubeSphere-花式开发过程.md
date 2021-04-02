@@ -23,6 +23,24 @@ KubeSphere 是基于 Kubernetes 的规范标准来开发的，主要使用的语
 * 配置 docker daemon 使得忽略私有地址的 HTTPS
   * 编辑配置文件 `/etc/docker/daemon.json` 添加对应的条目
 
+在你的本地环境中添加指向私有 registry 地址的环境变量：
+
+```
+# 私有地址对应的内网地址，避免在拉取镜像时再次经过互联网
+export KS_PRIVATE_LOCAL=192.168.0.2
+# 私有地址的公网地址，用于推送镜像
+export KS_REPO=103.61.37.132:32678
+# 命令行 ks 会用到
+export REPO=$KS_REPO/kubespheredev
+```
+
+下面是自测步骤：
+
+* 构建，并推送 Docker 镜像：`make docker-build`
+* 更新你想要测试的组件的镜像
+  * 执行命令（指定要更新的组件、版本）：`ks com watch --watch-deploy apiserver --watch-tag fix-pipe-list --registry private`
+  * 命令 `ks com watch` 会自动检测指定的 tag 是否有变化，如果有的话，就自动更新对应的组件
+
 # k3s
 TODO
 

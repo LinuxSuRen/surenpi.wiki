@@ -1,3 +1,5 @@
+本文转移到[一个新的代码仓库](https://github.com/LinuxSuRen/open-source-best-practice)中维护，请悉知。
+
 # 如何让开源社区持续保持活跃
 
 # 开源导师计划
